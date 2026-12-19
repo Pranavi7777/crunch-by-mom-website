@@ -3,5 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/crunch-by-mom-website/',
+  base: process.env.GITHUB_ACTIONS
+    ? '/crunch-by-mom-website/'
+    : '/',
 })
